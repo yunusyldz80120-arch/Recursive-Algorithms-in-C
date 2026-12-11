@@ -20,48 +20,48 @@ int fib(int number){
 
 }
 
-int toplam(int number){
+int sum(int number){
 
     if(number == 0){
 
         return 0;
     }
-    return number + toplam(number - 1);
+    return number + sum(number - 1);
 }
 
-int diziToplam(int dizi[], int number){
+int arraySum(int array[], int number){
 
     if(number == 0){
 
         return 0;
     }
-    return dizi[number - 1] + diziToplam(dizi, number - 1);
+    return array[number - 1] + arraySum(array, number - 1);
 }
 
-void honoi(int n,char kaynak,char hedef,char yardimci){
+void honoi(int n,char source,char aim,char helper){
 
     if(n == 0){
 
-        return;
+        return; //In void functions, a return statement is not required, but if return is used, it is written as return;
     }
     
-    honoi(n-1,kaynak,yardimci,hedef);
-    printf("Disk %d: %c cubugunda %c cubuguna tasi\n",n ,kaynak,hedef);
-    honoi(n - 1,yardimci,hedef,kaynak);
+    honoi(n-1,source,helper,aim);
+    printf("Disk %d: %c cubugunda %c cubuguna tasi\n",n ,source,aim);
+    honoi(n - 1,helper,aim,source);
 }
 
 int main(void){
 
     printf("faktoriel(5) : %d\n",faktoriel(5));
     printf("fib(10)      : %d\n",fib(10));
-    printf("toplam(10)   : %d\n",toplam(10));
+    printf("sum(10)      : %d\n",sum(10));
 
-    int sayilar[5] = {1,2,3,4,5};
-    printf("diziToplam() : %d\n",diziToplam(sayilar,4));
+    int numbers[5] = {1,2,3,4,5};
+    printf("Disk %d: Move from rod %c to rod %c\n", n, source, aim);
 
     printf("--------------------------------------------\n");
 
-    printf("Honoi 3 disk : \n");
+    printf("Honoi 3 disks: \n");
     honoi(3,'A','B','C');
 
 
